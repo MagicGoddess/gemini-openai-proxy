@@ -28,16 +28,18 @@ These are standard for a minimal FastAPI + Gemini client app and align with comm
 
 ## Installation
 
+### Option 1: Local Python Installation
+
 This project should be installed into a virtual environment to avoid the "externally-managed-environment" error introduced by PEP 668 on many Linux distros. Installing globally with pip can conflict with the OS package manager and is discouraged; use a venv instead.
 
-### Create and activate venv (bash/zsh)
+#### Create and activate venv (bash/zsh)
 
 - Create venv, activate, and install:
   - python3 -m venv .venv && source .venv/bin/activate && pip install -U pip && pip install -r requirements.txt
 - Subsequent sessions:
   - source .venv/bin/activate
 
-### Create and activate venv (fish)
+#### Create and activate venv (fish)
 
 - Create:
   - python3 -m venv .venv
@@ -48,6 +50,25 @@ This project should be installed into a virtual environment to avoid the "extern
 
 Tip: Avoid using pip with --break-system-packages. A venv keeps dependencies isolated and prevents conflicts with system Python packages post‑PEP 668.
 
+### Option 2: Docker Compose
+
+The simplest way to run the application without dealing with Python environments or dependencies.
+
+#### Prerequisites
+
+- Docker and Docker Compose installed on your system
+
+#### Quick Start
+
+```bash
+# Clone/download the project files
+# Navigate to the project directory
+# Build and run with Docker Compose
+docker compose up -d --build
+```
+
+The service will be available at `http://localhost:8000`. No Python installation or virtual environment setup required.
+
 ## Configuration
 
 - Authentication: pass the Gemini API key via the standard OpenAI-style header:
@@ -57,11 +78,28 @@ Tip: Avoid using pip with --break-system-packages. A venv keeps dependencies iso
 
 ## Run the server
 
+### Using Python directly
+
 - Development:
   - uvicorn app:app --reload  
   This assumes the entry file is app.py and the FastAPI instance is named app.
 - Production example:
   - uvicorn app:app --host 0.0.0.0 --port 8000
+
+### Using Docker Compose
+
+The easiest way to run the proxy is using Docker Compose, which handles containerization and dependencies automatically.
+
+- Build and start the service:
+  - docker compose up --build
+- Run in background (detached mode):
+  - docker compose up -d --build
+- Stop the service:
+  - docker compose down
+- View logs:
+  - docker compose logs -f
+
+The service will be available at `http://localhost:8000` once started.
 
 ## API usage
 
@@ -96,6 +134,8 @@ The proxy enables Search Grounding automatically and returns an OpenAI-shaped re
 ## Example: Test with curl
 
 Replace `YOUR_GEMINI_API_KEY` with your actual Gemini API key.
+
+> **Note**: If using Docker Compose, make sure the service is running with `docker compose up -d` before testing the endpoints.
 
 - List available models:
 ```sh
